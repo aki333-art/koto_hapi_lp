@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>はぴぴよ - ワンクリック100円値下げ＆再出品</title>
+    <!-- Use Google Fonts for a gentle appearance -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fffaf0;
+            --yellow-light: #fff9c4;
+            --yellow-accent: #fff59d;
+            --text-main: #5d5d5d;
+            --text-light: #888888;
+            --white: #ffffff;
+            --button-orange: #f57c00;
+            --button-hover: #ef6c00;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+
+        header a:hover {
+            color: var(--text-main);
+        }
+
+        /* Main Content */
+        .detail-card {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 40px 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background-color: var(--yellow-accent);
+        }
+
+        .feature-icon {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .highlight-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            background-color: var(--yellow-light);
+            color: #f57f17;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+        .description p {
+            margin-bottom: 15px;
+        }
+
+        /* Feature Highlights (v1.1.0) */
+        .feature-highlights {
+            background-color: var(--yellow-light);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .feature-highlights h3 {
+            color: var(--button-orange);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .highlight-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            line-height: 1.2;
+        }
+
+        .highlight-text strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        .highlight-text p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Image Styles */
+        .screenshot-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .screenshot-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--yellow-light);
+        }
+
+        .screenshot-caption {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        /* Action Button */
+        .action-button {
+            display: inline-block;
+            background-color: var(--button-orange);
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 124, 0, 0.4);
+            background-color: var(--button-hover);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .description {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html">← トップページに戻る</a>
+        </header>
+
+        <main>
+            <article class="detail-card hapi">
+                <div class="feature-icon">🐤💖</div>
+                <h1>『はぴぴよ』</h1>
+                <div class="highlight-badge">ワンクリック100円値下げ ＆ 再出品</div>
+
+                <div class="description">
+                    <div class="screenshot-container">
+                        <img src="./素材集/はぴぴよアイコン.png" alt="拡張機能アイコン">
+                        <div class="screenshot-caption">▲ いつものブラウザに可愛いひよこアイコンが追加されます</div>
+
+                        <img src="./素材集/はぴぴよ100.png" alt="一覧画面からワンクリックで操作可能">
+                        <div class="screenshot-caption">▲ いつもの商品一覧画面から、ボタンひとつで値下げや再出品ができます</div>
+                    </div>
+
+                    <div class="feature-highlights">
+                        <h3>✨ 最新アップデートでさらに便利に！ (v1.1.0)</h3>
+
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🔄</div>
+                            <div class="highlight-text">
+                                <strong>「売却済」からのワンクリック全自動再出品</strong>
+                                <p>SOLDになった古いページにも「再出品する」ボタンを追加。ワンクリックでタイトル、説明文、価格、高画質な元画像まで一括コピー！</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🗑️</div>
+                            <div class="highlight-text">
+                                <strong>便利な「お片付け（削除）」ボタン搭載</strong>
+                                <p>再出品が終わった元のページをその場でサクッとクリーンアップできる削除ボタンまでついています。</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🖼️</div>
+                            <div class="highlight-text">
+                                <strong>「sion × はぴぴよ」特製スタンプ（透かし）保護</strong>
+                                <p>画像の右下にオシャレな白文字・黒影デザインの特製スタンプを自動合成。無断転載（盗用）のリスクを未然に防ぎます！</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-icon">📁</div>
+                            <div class="highlight-text">
+                                <strong>自動フォルダ分けダウンロード</strong>
+                                <p>散らかりがちな再出品画像も、商品名ごとに自動で専用フォルダを作成して綺麗に整理します。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 25px;">
+                        <strong>家事や育児のスキマ時間にポチッ！</strong><br>
+                        お料理の合間やお子さんのお昼寝中など、ちょっとした時間にボタンを押すだけ。<br>
+                        あなたに代わって、可愛いひよこがサクッと作業してくれます🌸
+                    </p>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <p style="font-weight: bold; color: var(--pink-text); margin-bottom: 10px;">＼ 今だけ！先行テスト版を無料配布中 ／</p>
+                    <a href="hapi_piyo_beta.zip" class="action-button" download>
+                        🎁 テスト版（ZIP）をダウンロードして使ってみる
+                    </a>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 15px;">
+                        ※PCのChromeブラウザ専用の拡張機能です。<br>
+                        ダウンロードしたZIPファイルを解凍し、Chromeの拡張機能ページから読み込んでご使用ください。
+                    </p>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            &copy; 2026 はぴぴよ
+        </footer>
+    </div>
+</body>
+
+</html>

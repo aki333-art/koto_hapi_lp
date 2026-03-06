@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ことリサーチ - 爆速リサーチ＆定型文差し込み</title>
+    <!-- Use Google Fonts for a gentle appearance -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fffaf0;
+            --blue-light: #e0f7fa;
+            --blue-accent: #81d4fa;
+            --text-main: #5d5d5d;
+            --text-light: #888888;
+            --white: #ffffff;
+            --button-blue: #0288d1;
+            --button-hover: #0277bd;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+
+        header a:hover {
+            color: var(--text-main);
+        }
+
+        /* Main Content */
+        .detail-card {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 40px 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background-color: var(--blue-accent);
+        }
+
+        .feature-icon {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .highlight-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            background-color: var(--blue-light);
+            color: #0277bd;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+        .description p {
+            margin-bottom: 15px;
+        }
+
+        /* Image Styles */
+        .screenshot-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .screenshot-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--blue-accent);
+            background-color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .hero-screenshot {
+            border: 4px solid var(--button-blue) !important;
+            box-shadow: 0 12px 30px rgba(2, 136, 209, 0.25) !important;
+            transform: scale(1.05);
+            margin: 15px 0 20px 0 !important;
+        }
+
+        .screenshot-caption {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Action Button */
+        .action-button {
+            display: inline-block;
+            background-color: var(--button-blue);
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(2, 136, 209, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 136, 209, 0.4);
+            background-color: var(--button-hover);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .description {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html">← トップページに戻る</a>
+        </header>
+
+        <main>
+            <article class="detail-card koto">
+                <div class="feature-icon">🔍🐤</div>
+                <h1>『ことリサーチ』</h1>
+                <div class="highlight-badge">爆速リサーチ ＆ 定型文差し込み</div>
+
+                <div class="description">
+                    <div class="screenshot-container">
+                        <img src="./素材集/ことリサーチトップ.png" alt="ことリサーチ開始画面" class="hero-screenshot">
+                        <div class="screenshot-caption">▲ 商品の写真やキーワードから、すぐにリサーチを開始！</div>
+
+                        <img src="./素材集/ことリサーチ定型文.png" alt="ことリサーチ定型文追加画面">
+                        <div class="screenshot-caption">▲ よく使うショップ紹介や割引案内などを事前に登録</div>
+
+                        <img src="./素材集/ことリサーチtemplate_list.png" alt="ことリサーチ定型文一覧画面">
+                        <div class="screenshot-caption">▲ 登録した定型文は、出品編集画面でワンクリックで貼り付け可能！</div>
+                    </div>
+
+                    <p>
+                        <strong>リサーチにかかる時間をギュッと短縮！</strong><br>
+                        商品の相場調べや情報収集、毎日のことだから少しでも早く終わらせたいですよね。<br>
+                        ことリサーチなら、必要な情報にサクセスアクセス。
+                    </p>
+                    <p>
+                        <strong>ポンッと簡単、定型文差し込み</strong><br>
+                        よく使う挨拶や商品の説明文は、登録しておけばワンタッチで入力完了！<br>
+                        スマホ片手のスキマ時間でもサクサク作業が進むので、忙しいママさんの強い味方です☕️
+                    </p>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <p style="font-weight: bold; color: var(--pink-text); margin-bottom: 10px;">＼ さらに便利な機能をギュッと凝縮！ ／</p>
+                    <div class="action-button"
+                        style="background-color: var(--text-light); box-shadow: none; cursor: default; transform: none;">
+                        🔨 現在、鋭意開発中！（有料リリース予定）
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 15px;">
+                        ※より高度なリサーチ機能を搭載した製品版を開発中です。<br>
+                        リリース日が決まりましたら、X（Twitter）等でお知らせいたします！
+                    </p>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            &copy; 2026 ことリサーチ
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ことリサーチ ＆ はぴぴよ - 働くママのための優しいサポートツール</title>
+    <!-- Use Google Fonts for a gentle appearance -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Pastel Color Palette */
+            --bg-color: #fffaf0;
+            /* Floral white background */
+            --pink-light: #ffe4e1;
+            --pink-accent: #ffb6c1;
+            --pink-text: #d87093;
+            --blue-light: #e0f7fa;
+            --blue-accent: #81d4fa;
+            --yellow-light: #fff9c4;
+            --yellow-accent: #fff59d;
+            --text-main: #5d5d5d;
+            --text-light: #888888;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            /* Kept slim for mobile-first feel */
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, var(--pink-light) 100%);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(216, 112, 147, 0.1);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative circles for a friendly vibe */
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero::before {
+            width: 150px;
+            height: 150px;
+            background: var(--yellow-light);
+            top: -50px;
+            left: -50px;
+            opacity: 0.5;
+        }
+
+        .hero::after {
+            width: 100px;
+            height: 100px;
+            background: var(--blue-light);
+            bottom: -30px;
+            right: -20px;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero img {
+            width: 80%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 5px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .hero img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 1.6rem;
+            color: var(--pink-text);
+            margin: 10px 0;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0;
+        }
+
+        /* Feature Cards */
+        .feature-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .feature {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 30px 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Top colored border per feature */
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+
+        .feature.koto::before {
+            background-color: var(--blue-accent);
+        }
+
+        .feature.hapi::before {
+            background-color: var(--yellow-accent);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .feature h2 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .highlight-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .koto .highlight-badge {
+            background-color: var(--blue-light);
+            color: #0277bd;
+        }
+
+        .hapi .highlight-badge {
+            background-color: var(--yellow-light);
+            color: #f57f17;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            margin: 0 0 20px 0;
+            color: var(--text-main);
+        }
+
+        .details-link {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .koto-link {
+            background-color: var(--white);
+            color: #0277bd;
+            border: 2px solid var(--blue-light);
+        }
+
+        .koto-link:hover {
+            background-color: var(--blue-light);
+            transform: translateY(-2px);
+        }
+
+        .hapi-link {
+            background-color: var(--white);
+            color: #f57f17;
+            border: 2px solid var(--yellow-light);
+        }
+
+        .hapi-link:hover {
+            background-color: var(--yellow-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 480px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .feature p {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Top Section -->
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <img src="./素材集/hero_image.png" alt="ハートを持つ可愛いひよこ">
+                    <h1>「これなら私にも使えそう！」</h1>
+                    <p>忙しい働くママさんの毎日に寄り添う<br>優しくてカンタンなサポートツール🐣💕</p>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <div class="feature-container">
+
+                <!-- Feature 1: ことリサーチ -->
+                <section class="feature koto">
+                    <div class="feature-icon">🔍🐤</div>
+                    <h2>『ことリサーチ』</h2>
+                    <div class="highlight-badge">爆速リサーチ ＆ 定型文差し込み</div>
+                    <p>
+                        リサーチ時間をギュッと短縮！<br>
+                        スキマ時間でもサクサク進みます☕️
+                    </p>
+                    <a href="koto_research.html" class="details-link koto-link">詳細を見る ＞</a>
+                </section>
+
+                <!-- Feature 2: はぴぴよ -->
+                <section class="feature hapi">
+                    <div class="feature-icon">🐤💖</div>
+                    <h2>『はぴぴよ』</h2>
+                    <div class="highlight-badge">値下げ・再出品・画像保護まで全自動！</div>
+                    <p>
+                        面倒な値下げや再出品はもちろん、<br>
+                        「売却済」からの再出品や画像スタンプなどの<br>
+                        強力なサポート機能もポチッとするだけでひよこにおまかせ🌸
+                    </p>
+                    <a href="hapi_piyo.html" class="details-link hapi-link">詳細を見る ＞</a>
+                </section>
+
+            </div>
+        </main>
+
+        <footer>
+            &copy; 2026 ことリサーチ ＆ はぴぴよ
+        </footer>
+    </div>
+</body>
+
+</html>
